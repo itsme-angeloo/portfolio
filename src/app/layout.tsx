@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
+const geistSans = localFont({
+  src: "./fonts/geist-latin.woff2",
+  variable: "--font-geist-sans",
+  display: "swap",
+  weight: "100 900",
+});
+
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
+  variable: "--font-geist-mono",
+  display: "swap",
+  weight: "100 900",
+});
+
 export const metadata: Metadata = {
-  title: "Angelo Loreno | Software Developer | Technical Support",
+  title: "Angelo Loreno | Software Engineering | Technical Operations | AI Engineering",
   description:
-    "Personal developer portfolio for Angelo Loreno, Software Developer | Technical Support.",
+    "Personal portfolio for Angelo Loreno, an early-career technology professional exploring software engineering, technical operations, and AI engineering.",
 };
 
 const themeBootstrapScript = `
@@ -36,7 +51,9 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
       </head>
-      <body>{children}</body>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

@@ -92,20 +92,29 @@ export function ThemeControl() {
     >
       <button
         type="button"
-        aria-label="Choose appearance"
+        aria-label={`Choose appearance, current preference ${preference}`}
         aria-expanded={isOpen}
         aria-haspopup="menu"
         onClick={() => setIsOpen((current) => !current)}
-        className="inline-flex h-5 w-5 items-center justify-center text-secondary transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+        className="theme-control__button focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus"
       >
-        ◐
+        <span className="theme-control__track" aria-hidden="true">
+          <svg className="theme-control__icon theme-control__icon--sun" viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="3.25" />
+            <path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.72 5.28l-2.12 2.12M7.4 16.6l-2.12 2.12M18.72 18.72l-2.12-2.12M7.4 7.4 5.28 5.28" />
+          </svg>
+          <svg className="theme-control__icon theme-control__icon--moon" viewBox="0 0 24 24" focusable="false">
+            <path d="M19.25 15.7A8.15 8.15 0 0 1 8.3 4.75 8.2 8.2 0 1 0 19.25 15.7Z" />
+          </svg>
+          <span className="theme-control__thumb" />
+        </span>
       </button>
 
       {isOpen ? (
         <div
           role="menu"
           aria-label="Theme preference"
-          className="absolute right-0 top-7 z-30 min-w-28 border border-border bg-background p-1 text-secondary shadow-none"
+          className="theme-control__menu absolute right-0 top-11 z-30 min-w-28 border border-border bg-background p-1 text-secondary shadow-none"
         >
           {themeOptions.map((option) => (
             <button

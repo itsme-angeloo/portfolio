@@ -1,5 +1,4 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
+import { CredentialsArchive } from "@/components/CredentialsArchive";
 
 type CertificateImage = {
   src: string;
@@ -12,6 +11,7 @@ type Credential = {
   title: string;
   date: string;
   tilt: string;
+  certificateHref?: string;
   certificateImage?: CertificateImage;
 };
 
@@ -72,7 +72,7 @@ const credentialGroups: {
     provider: "Google",
     credentials: [
       {
-        title: "Cloud Technical Series — AI in Action",
+        title: "Cloud Technical Series, AI in Action",
         date: "April 2026",
         tilt: "-1.5deg",
         certificateImage: {
@@ -81,6 +81,67 @@ const credentialGroups: {
           width: 1122,
           height: 1574,
         },
+      },
+    ],
+  },
+  {
+    provider: "DICT",
+    credentials: [
+      {
+        title: "Basic Cloud Computing",
+        date: "April 2024",
+        tilt: "-1deg",
+        certificateHref: "/credentials/dict-basic-cloud-computing.pdf",
+      },
+      {
+        title: "Intermediate Cloud Computing",
+        date: "May 2024",
+        tilt: "1.5deg",
+        certificateHref: "/credentials/dict-intermediate-cloud-computing.pdf",
+      },
+    ],
+  },
+  {
+    provider: "Great Learning",
+    credentials: [
+      {
+        title: "Cloud Foundation",
+        date: "April 2024",
+        tilt: "1deg",
+        certificateHref: "/credentials/great-learning-cloud-foundations.pdf",
+      },
+      {
+        title: "React JS",
+        date: "April 2024",
+        tilt: "-1.5deg",
+        certificateHref: "/credentials/great-learning-react-js.pdf",
+      },
+    ],
+  },
+  {
+    provider: "freeCodeCamp",
+    credentials: [
+      {
+        title: "Responsive Web Design",
+        date: "2024",
+        tilt: "1deg",
+        certificateImage: {
+          src: "/credentials/freecodecamp-responsive-web-development.png",
+          alt: "freeCodeCamp Responsive Web Design certificate",
+          width: 600,
+          height: 407,
+        },
+      },
+    ],
+  },
+  {
+    provider: "Google Developer Group",
+    credentials: [
+      {
+        title: "Membership",
+        date: "2024",
+        tilt: "-1deg",
+        certificateHref: "/credentials/google-certificate-membership.pdf",
       },
     ],
   },
@@ -102,6 +163,10 @@ const developerProfiles = [
 ];
 
 export function SelectedCredentials() {
+  const credentials = credentialGroups.flatMap((group) =>
+    group.credentials.map((credential) => ({ ...credential, provider: group.provider })),
+  );
+
   return (
     <section
       id="credentials"
@@ -115,82 +180,20 @@ export function SelectedCredentials() {
         <div className="grid grid-cols-4 gap-x-6 gap-y-12 md:grid-cols-12">
           <h2
             id="credentials-heading"
-            className="col-span-4 text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-secondary md:col-span-3"
+            className="type-technical col-span-4 uppercase text-secondary md:col-span-3"
             data-reveal
             data-path-target
           >
-            04 / Selected Credentials
+            Section 05 / Selected Credentials
           </h2>
 
-          <div className="col-span-4 md:col-span-7 md:col-start-5">
-            <div className="space-y-12">
-              {credentialGroups.map((group) => (
-                <section
-                  key={group.provider}
-                  aria-labelledby={`credentials-${group.provider}`}
-                  data-reveal
-                >
-                  <h3
-                    id={`credentials-${group.provider}`}
-                    className="border-t border-border pt-5 text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-tertiary"
-                  >
-                    {group.provider}
-                  </h3>
-
-                  <ul className="credential-stack mt-7">
-                    {group.credentials.map((credential) => (
-                      <li
-                        key={`${group.provider}-${credential.title}`}
-                        className={`credential-stack-item grid grid-cols-1 gap-4 border-t border-border py-5 ${
-                          credential.certificateImage
-                            ? "lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-start lg:gap-10"
-                            : "sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8"
-                        }`}
-                      >
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8 lg:block">
-                          <p className="text-[clamp(1rem,1.3vw,1.25rem)] font-medium leading-snug text-primary">
-                            {credential.title}
-                          </p>
-                          <p className="text-[12px] leading-none text-tertiary lg:mt-3">
-                            {credential.date}
-                          </p>
-                        </div>
-
-                        {credential.certificateImage ? (
-                          <a
-                            href={credential.certificateImage.src}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`View ${credential.title} certificate`}
-                            className="certificate-link group/certificate flex min-h-40 items-center justify-center rounded-[10px] border border-border bg-surface-soft p-2 hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
-                            style={
-                              {
-                                "--certificate-rotation": credential.tilt,
-                              } as CSSProperties
-                            }
-                          >
-                            <Image
-                              src={credential.certificateImage.src}
-                              alt={credential.certificateImage.alt}
-                              width={credential.certificateImage.width}
-                              height={credential.certificateImage.height}
-                              sizes="(min-width: 1024px) 34vw, 100vw"
-                              className="certificate-image h-auto max-h-[26rem] w-auto max-w-full rounded-[7px] object-contain lg:max-h-[22rem]"
-                            />
-                          </a>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
+          <div className="col-span-4 min-w-0 md:col-span-9 md:col-start-4" data-reveal>
+            <CredentialsArchive credentials={credentials} />
 
             <div
-              className="mt-14 border-t border-border pt-6"
-              data-reveal
+              className="mt-16 border-t border-border pt-6"
             >
-              <p className="text-[12px] font-medium leading-none text-secondary">
+              <p className="type-technical uppercase text-secondary">
                 Developer profiles
               </p>
 
