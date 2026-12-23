@@ -17,9 +17,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Angelo Loreno | Software Developer | Technical Support",
+  title: "Angelo Loreno | Software Engineering | Technical Operations | AI Engineering",
   description:
-    "Personal developer portfolio for Angelo Loreno, Software Developer | Technical Support.",
+    "Personal portfolio for Angelo Loreno, an early-career technology professional exploring software engineering, technical operations, and AI engineering.",
 };
 
 const themeBootstrapScript = `
@@ -28,15 +28,15 @@ const themeBootstrapScript = `
     const stored = window.localStorage.getItem("angelo-theme");
     const preference = stored === "dark" || stored === "system" || stored === "light"
       ? stored
-      : "dark";
+      : "light";
     const theme = preference === "system"
       ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
       : preference;
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themePreference = preference;
   } catch {
-    document.documentElement.dataset.theme = "dark";
-    document.documentElement.dataset.themePreference = "dark";
+    document.documentElement.dataset.theme = "light";
+    document.documentElement.dataset.themePreference = "light";
   }
 })();
 `;

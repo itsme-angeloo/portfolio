@@ -55,7 +55,7 @@ export function SelectedWork() {
               <circle className="project-blueprint__point" cx="452" cy="62" r="2" />
               <circle className="project-blueprint__point" cx="1033" cy="622" r="2" />
             </svg>
-            <span className="project-blueprint__label project-blueprint__label--left">SECTION B—B</span>
+              <span className="project-blueprint__label project-blueprint__label--left">SECTION B / B</span>
             <span className="project-blueprint__label project-blueprint__label--right">REF. 002 / PROJECT STUDY</span>
             <span className="project-blueprint__marker" />
           </div>

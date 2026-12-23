@@ -14,8 +14,8 @@ export function Hero() {
           className="hero-load hero-worn__intro text-pretty text-secondary"
           style={{ "--load-delay": "280ms" } as CSSProperties}
         >
-          I develop web applications, integrations, and practical tools with
-          a focus on reliability, usability, and thoughtful engineering.
+          I&apos;m exploring software engineering, technical operations, and AI
+          engineering through web applications, integrations, and practical tools.
         </p>
         <div className="hero-worn__wordmark" aria-hidden="true">ARTISAN</div>
         <div className="hero-worn__blueprint" aria-hidden="true">
@@ -29,8 +29,8 @@ export function Hero() {
             <circle className="hero-worn__points" cx="315" cy="320" r="2" /><circle className="hero-worn__points" cx="471" cy="560" r="2" /><circle className="hero-worn__points" cx="836" cy="320" r="2" /><circle className="hero-worn__points" cx="996" cy="560" r="2" />
             <path className="hero-worn__reveal" d="M185 286 H1136 M321 616 H899 M1110 390 V628" />
           </svg>
-          <span className="hero-worn__blueprint-label hero-worn__blueprint-label--top">FIG. 01 / IDENTITY SYSTEM<br />SOFTWARE DEVELOPER<br />TOOLS / INTEGRATIONS</span>
-          <span className="hero-worn__blueprint-label hero-worn__blueprint-label--left">SECTION A—A</span>
+          <span className="hero-worn__blueprint-label hero-worn__blueprint-label--top">FIG. 01 / IDENTITY SYSTEM<br />SOFTWARE ENGINEERING<br />TECHNICAL OPERATIONS / AI ENGINEERING</span>
+          <span className="hero-worn__blueprint-label hero-worn__blueprint-label--left">SECTION A / A</span>
           <span className="hero-worn__blueprint-label hero-worn__blueprint-label--bottom-left">FIG. 01<br />ELEVATION</span>
           <span className="hero-worn__blueprint-label hero-worn__blueprint-label--right">REF. 001<br />ARTISAN / PERSONAL BRAND</span>
         </div>

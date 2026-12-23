@@ -1,3 +1,5 @@
+import { resume } from "@/data/resume";
+
 export function Footer() {
   return (
     <footer className="contact-editorial relative z-10 px-6 pb-8 pt-4 sm:px-10 md:px-12 lg:px-16">
@@ -16,7 +18,7 @@ export function Footer() {
               <path className="section-blueprint__reveal" pathLength="100" d="M805 592 H1138 M955 335 H1126 M320 80 H550" />
               <circle className="section-blueprint__point" cx="305" cy="190" r="2" /><circle className="section-blueprint__point" cx="945" cy="475" r="2" /><circle className="section-blueprint__point" cx="1140" cy="334" r="2" />
             </svg>
-            <span className="section-blueprint__annotation contact-editorial__annotation--left">SECTION D—D<br />CONTACT / STUDY 06</span>
+            <span className="section-blueprint__annotation contact-editorial__annotation--left">SECTION D / D<br />CONTACT / STUDY 06</span>
             <span className="section-blueprint__annotation contact-editorial__annotation--right">REF. 006 / CONNECTION</span>
           </div>
           <p className="type-technical relative z-10 uppercase text-secondary md:col-span-3" data-reveal>
@@ -45,6 +47,15 @@ export function Footer() {
                 →
               </span>
             </a>
+
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-secondary">
+              <a href="mailto:angelogarcialoreno@gmail.com" className="hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
+                {resume.contact.email}
+              </a>
+              <a href="mailto:angelo.loreno@protonmail.com" className="hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
+                angelo.loreno@protonmail.com
+              </a>
+            </div>
 
             <nav aria-label="Contact links" className="mt-14">
               <ul className="flex flex-wrap gap-x-8 gap-y-4 text-[14px] leading-none text-secondary">
@@ -77,7 +88,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 border-t border-border pt-8 text-[13px] leading-none text-secondary md:grid-cols-[1fr_auto] md:items-end">
         <div data-reveal>
           <p className="font-medium text-primary">Angelo Loreno</p>
-          <p className="mt-2">Software Developer | Technical Support</p>
+          <p className="mt-2">Software Engineering | Technical Operations | AI Engineering</p>
         </div>
 
         <div

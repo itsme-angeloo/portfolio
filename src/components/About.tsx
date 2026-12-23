@@ -22,7 +22,7 @@ export function About() {
             <path className="section-blueprint__reveal" pathLength="100" d="M245 106 H420 M935 474 H1080 M205 528 H515" />
             <circle className="section-blueprint__point" cx="102" cy="128" r="2" /><circle className="section-blueprint__point" cx="1080" cy="365" r="2" /><circle className="section-blueprint__point" cx="223" cy="527" r="2" />
           </svg>
-          <span className="section-blueprint__annotation about-editorial__annotation--left">SECTION C—C<br />PROFILE / STUDY 03</span>
+          <span className="section-blueprint__annotation about-editorial__annotation--left">SECTION C / C<br />PROFILE / STUDY 03</span>
           <span className="section-blueprint__annotation about-editorial__annotation--right">REF. 003<br />EDITORIAL ALIGNMENT</span>
         </div>
         <div className="relative z-10 grid grid-cols-4 gap-x-6 gap-y-14 md:grid-cols-12 md:gap-y-20">
@@ -40,15 +40,17 @@ export function About() {
             data-reveal
           >
             <p>
-              I&apos;m Angelo, a software developer with hands-on experience
-              across software development and technical support. I enjoy
-              building products, working with AI models, and creating
-              lightweight automations that make systems easier to use.
+              I&apos;m Angelo, an early-career technology professional with hands-on
+              experience across software development and technical support. I&apos;m
+              especially interested in software engineering, technical
+              operations, and AI engineering. I enjoy building products, working with
+              AI models, and creating lightweight automations that make systems
+              easier to use.
             </p>
 
             <p className="mt-8 text-secondary md:mt-10">
-              I prefer thoughtful execution over rushing — understanding the
-              problem first, moving efficiently, and delivering work that is
+              I prefer thoughtful execution over rushing. I understand the
+              problem first, move efficiently, and deliver work that is
               reliable and complete.
             </p>
           </div>

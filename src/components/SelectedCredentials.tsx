@@ -11,6 +11,7 @@ type Credential = {
   title: string;
   date: string;
   tilt: string;
+  certificateHref?: string;
   certificateImage?: CertificateImage;
 };
 
@@ -71,7 +72,7 @@ const credentialGroups: {
     provider: "Google",
     credentials: [
       {
-        title: "Cloud Technical Series — AI in Action",
+        title: "Cloud Technical Series, AI in Action",
         date: "April 2026",
         tilt: "-1.5deg",
         certificateImage: {
@@ -80,6 +81,67 @@ const credentialGroups: {
           width: 1122,
           height: 1574,
         },
+      },
+    ],
+  },
+  {
+    provider: "DICT",
+    credentials: [
+      {
+        title: "Basic Cloud Computing",
+        date: "April 2024",
+        tilt: "-1deg",
+        certificateHref: "/credentials/dict-basic-cloud-computing.pdf",
+      },
+      {
+        title: "Intermediate Cloud Computing",
+        date: "May 2024",
+        tilt: "1.5deg",
+        certificateHref: "/credentials/dict-intermediate-cloud-computing.pdf",
+      },
+    ],
+  },
+  {
+    provider: "Great Learning",
+    credentials: [
+      {
+        title: "Cloud Foundation",
+        date: "April 2024",
+        tilt: "1deg",
+        certificateHref: "/credentials/great-learning-cloud-foundations.pdf",
+      },
+      {
+        title: "React JS",
+        date: "April 2024",
+        tilt: "-1.5deg",
+        certificateHref: "/credentials/great-learning-react-js.pdf",
+      },
+    ],
+  },
+  {
+    provider: "freeCodeCamp",
+    credentials: [
+      {
+        title: "Responsive Web Design",
+        date: "2024",
+        tilt: "1deg",
+        certificateImage: {
+          src: "/credentials/freecodecamp-responsive-web-development.png",
+          alt: "freeCodeCamp Responsive Web Design certificate",
+          width: 600,
+          height: 407,
+        },
+      },
+    ],
+  },
+  {
+    provider: "Google Developer Group",
+    credentials: [
+      {
+        title: "Membership",
+        date: "2024",
+        tilt: "-1deg",
+        certificateHref: "/credentials/google-certificate-membership.pdf",
       },
     ],
   },

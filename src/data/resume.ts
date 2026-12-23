@@ -1,12 +1,13 @@
 export const resume = {
   name: "Angelo Garcia Loreno",
-  title: "Software Development & Technical Support",
-  supportingAreas: "Web Development · DevOps Support · Automation · Technical Operations",
+  title: "Software Engineering · Technical Operations · AI Engineering",
+  supportingAreas: "Web Development · Automation · Technical Support",
   summary:
-    "Software development and technical support professional with hands-on experience assisting development teams across web applications, DevOps, automation, technical operations, and research and development. Experienced in troubleshooting application issues, supporting system integrations, maintaining development environments, and contributing to software delivery. Comfortable working across frontend, backend, and technical support responsibilities, with an emphasis on problem-solving, continuous learning, and reliable implementation.",
+    "Early-career technology professional with hands-on experience across web applications, automation, technical operations, and technical support. Interested in growing through software engineering and AI engineering work while contributing to reliable implementations, system integrations, development environments, and software delivery. Comfortable working across frontend, backend, and support responsibilities, with an emphasis on problem-solving and continuous learning.",
   portrait: "/hero/angelo-loreno.png",
   contact: {
     email: "angelogarcialoreno@gmail.com",
+    additionalEmails: ["angelo.loreno@protonmail.com"],
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/angelo-l-411b81246/" },
       { label: "GitHub", href: "https://github.com/itsme-angeloo" },
@@ -17,7 +18,7 @@ export const resume = {
     {
       role: "Technical Support Specialist",
       organization: "Argon Software",
-      period: "October 2025 – September 2026",
+      period: "October 2025 to September 2026",
       responsibilities: [
         "Assisted software development teams with implementation, debugging, testing, and technical troubleshooting.",
         "Supported DevOps activities, deployment workflows, environment configuration, and system maintenance.",
@@ -29,7 +30,7 @@ export const resume = {
     {
       role: "Frontend Developer",
       organization: "Freelance",
-      period: "December 2024 – June 2025",
+      period: "December 2024 to June 2025",
       responsibilities: [
         "Developed an educational game application with a focus on interactive learning and user experience.",
         "Worked on frontend implementation and interface functionality.",
@@ -38,7 +39,7 @@ export const resume = {
     {
       role: "IT Support Engineer Intern",
       organization: "Concentrix",
-      period: "June – July 2024",
+      period: "June to July 2024",
       responsibilities: [
         "Assisted with hardware, software, and system troubleshooting.",
         "Supported application setup, maintenance, and documentation of technical issues.",
@@ -70,13 +71,19 @@ export const resume = {
   education: {
     degree: "Bachelor of Science in Computer Engineering",
     institution: "Bicol University of Polangui",
-    period: "2021 – 2025",
+    period: "2021 to 2025",
   },
   certifications: [
     { title: "Introduction to agent skills", issuer: "Anthropic", date: "April 2026" },
     { title: "Claude with the Anthropic API", issuer: "Anthropic", date: "May 2026" },
     { title: "Introduction to Model Context Protocol", issuer: "Anthropic", date: "May 2026" },
     { title: "Claude Code in Action", issuer: "Anthropic", date: "May 2026" },
-    { title: "Cloud Technical Series — AI in Action", issuer: "Google", date: "April 2026" },
+    { title: "Cloud Technical Series, AI in Action", issuer: "Google", date: "April 2026" },
+    { title: "Basic Cloud Computing", issuer: "DICT", date: "April 2024" },
+    { title: "Intermediate Cloud Computing", issuer: "DICT", date: "May 2024" },
+    { title: "Cloud Foundation", issuer: "Great Learning", date: "April 2024" },
+    { title: "React JS", issuer: "Great Learning", date: "April 2024" },
+    { title: "Responsive Web Design", issuer: "freeCodeCamp", date: "2024" },
+    { title: "Membership", issuer: "Google Developer Group", date: "2024" },
   ],
 } as const;

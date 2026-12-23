@@ -22,7 +22,9 @@ export function ResumeDocument() {
       </header>
 
       <div className="resume-document__contact">
-        <a href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
+        {[resume.contact.email, ...resume.contact.additionalEmails].map((email) => (
+          <a key={email} href={`mailto:${email}`}>{email}</a>
+        ))}
         <span aria-hidden="true">/</span>
         {resume.contact.links.map((link) => (
           <a key={link.href} href={link.href} target="_blank" rel="noreferrer">

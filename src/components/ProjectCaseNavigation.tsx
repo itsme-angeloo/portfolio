@@ -21,7 +21,7 @@ export function ProjectCaseNavigation({
       className="case-study-nav px-6 pb-24 pt-4 sm:px-10 sm:pb-28 md:px-12 lg:px-16"
     >
       <div className="case-study-nav__inner mx-auto max-w-[1320px]">
-        <p className="case-study-nav__eyebrow type-technical uppercase text-tertiary">ARTISAN / PROJECT ARCHIVE <span>SECTION B—B</span></p>
+        <p className="case-study-nav__eyebrow type-technical uppercase text-tertiary">ARTISAN / PROJECT ARCHIVE <span>SECTION B / B</span></p>
         <div className="case-study-nav__links">
         <Link
           href="/#work"

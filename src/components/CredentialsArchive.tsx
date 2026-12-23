@@ -8,6 +8,7 @@ type ArchiveCredential = {
   title: string;
   date: string;
   tilt: string;
+  certificateHref?: string;
   certificateImage?: {
     src: string;
     alt: string;
@@ -93,7 +94,7 @@ export function CredentialsArchive({ credentials }: { credentials: ArchiveCreden
         <div>
           <p className="type-technical uppercase text-tertiary">ARTISAN / Certificate Archive</p>
           <p className="credential-archive__range" aria-live="polite" aria-atomic="true">
-            {number(range.first)}–{number(range.last)} / {number(credentials.length)}
+            {number(range.first)} to {number(range.last)} / {number(credentials.length)}
           </p>
         </div>
         <div className="credential-archive__controls" aria-label="Certificate archive controls">
@@ -134,6 +135,17 @@ export function CredentialsArchive({ credentials }: { credentials: ArchiveCreden
                       sizes="(min-width: 1280px) 28vw, (min-width: 768px) 42vw, 85vw"
                       className="credential-archive__image"
                     />
+                  </a>
+                ) : credential.certificateHref ? (
+                  <a
+                    href={credential.certificateHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${credential.title} certificate PDF`}
+                    className="credential-archive__image-link credential-archive__document-link"
+                    style={{ "--certificate-rotation": credential.tilt } as CSSProperties}
+                  >
+                    <span className="type-technical">PDF / Open certificate ↗</span>
                   </a>
                 ) : null}
               </div>

@@ -14,6 +14,7 @@ type ToolkitIconName =
   | "laravel"
   | "filament"
   | "react"
+  | "express"
   | "digitalocean"
   | "wordpress"
   | "docker"
@@ -28,6 +29,7 @@ const toolkitGroups: ToolkitGroup[] = [
       { name: "Laravel", icon: "laravel" },
       { name: "Filament", icon: "filament" },
       { name: "React", icon: "react" },
+      { name: "Express.js", icon: "express" },
       { name: "DigitalOcean", icon: "digitalocean" },
       { name: "WordPress", icon: "wordpress" },
       { name: "Docker", icon: "docker" },
@@ -157,6 +159,7 @@ const toolkitAssets: Partial<Record<ToolkitIconName, string>> = {
   laravel: "/toolkit/laravel.png",
   filament: "/toolkit/filament.png",
   react: "/toolkit/react.png",
+  express: "/toolkit/express.png",
   wordpress: "/toolkit/wordpress.png",
   docker: "/toolkit/docker.png",
   codex: "/toolkit/gpt.png",

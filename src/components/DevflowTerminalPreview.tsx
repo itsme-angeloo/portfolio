@@ -13,7 +13,7 @@ export function DevflowTerminalPreview() {
         <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-3 truncate text-[11px] leading-none text-zinc-400">
-          angeloloreno — zsh
+          angeloloreno / zsh
         </span>
       </div>
 

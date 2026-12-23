@@ -94,7 +94,7 @@ export default function OppaProgressTrackerPage() {
         <article className="case-study">
           <CaseStudyHeader
             project={projects[2]}
-            statement="A project tracker designed to preserve context — not just tasks."
+            statement="A project tracker designed to preserve context, not just tasks."
             summary="Built around activity history, pause/resume context, and a deterministic recommendation engine that helps surface what to work on next."
             metadata={metadataItems}
           />

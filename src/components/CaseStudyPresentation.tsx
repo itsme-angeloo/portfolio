@@ -30,7 +30,7 @@ export function CaseStudyHeader({
             <path className="case-drawing__reveal" pathLength="100" d="M160 579 H1120 M1180 166 V494" />
             <circle className="case-drawing__point" cx="348" cy="96" r="2" /><circle className="case-drawing__point" cx="968" cy="390" r="2" /><circle className="case-drawing__point" cx="660" cy="544" r="2" />
           </svg>
-          <span className="case-drawing__label case-drawing__label--left">SECTION A—A</span>
+          <span className="case-drawing__label case-drawing__label--left">SECTION A / A</span>
           <span className="case-drawing__label case-drawing__label--right">FIG. {projectNumber}.01 / SYSTEM STUDY</span>
           <span className="case-drawing__label case-drawing__label--bottom">ARTISAN / PROJECT ARCHIVE</span>
         </div>
@@ -82,7 +82,7 @@ export function CaseStudyMedia({
               Open full-size image ↗
             </Link>
           ) : (
-            <span>SECTION A—A / ELEVATION</span>
+            <span>SECTION A / A / ELEVATION</span>
           )}
         </div>
         <div className="case-study-media__frame">{children}</div>

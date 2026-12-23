@@ -19,9 +19,9 @@ export function SiteHeader() {
         <Link
           href="/#top"
           className="type-technical block max-w-[15rem] pr-10 text-[10px] leading-[1.5] text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:max-w-none sm:pr-0 sm:text-[11px]"
-          aria-label="Software Developer / Technical Support, back to top"
+          aria-label="Software Engineering / Technical Operations / AI Engineering, back to top"
         >
-          Software Developer / Technical Support
+          Software Engineering / Technical Operations / AI Engineering
         </Link>
 
         <nav aria-label="Primary navigation">
