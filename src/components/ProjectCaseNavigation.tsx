@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { projects } from "@/data/projects";
 
 type ProjectLink = {
   label: string;
@@ -17,35 +18,35 @@ export function ProjectCaseNavigation({
   return (
     <nav
       aria-label="Project navigation"
-      className="px-6 pb-24 pt-4 sm:px-10 sm:pb-28 md:px-12 lg:px-16"
+      className="case-study-nav px-6 pb-24 pt-4 sm:px-10 sm:pb-28 md:px-12 lg:px-16"
     >
-      <div className="mx-auto grid max-w-[1320px] gap-6 border-t border-border pt-8 md:grid-cols-[1fr_auto_1fr] md:items-center">
+      <div className="case-study-nav__inner mx-auto max-w-[1320px]">
+        <p className="case-study-nav__eyebrow type-technical uppercase text-tertiary">ARTISAN / PROJECT ARCHIVE <span>SECTION B—B</span></p>
+        <div className="case-study-nav__links">
         <Link
           href="/#work"
-          className="text-[14px] leading-none text-secondary transition-opacity duration-200 hover:opacity-60 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+          className="case-study-nav__link text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
-          ← Back to Selected Work
+          <span className="case-study-nav__arrow" aria-hidden="true">←</span><span><small>INDEX</small>Back to Selected Work</span>
         </Link>
-
-        <div className="hidden h-px w-16 bg-border md:block" aria-hidden="true" />
-
-        <div className="flex flex-wrap gap-x-8 gap-y-4 md:justify-end">
+        <div className="case-study-nav__adjacent">
           {previous ? (
             <Link
               href={previous.href}
-              className="text-[14px] leading-none text-secondary transition-opacity duration-200 hover:opacity-60 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+              className="case-study-nav__link text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
-              ← {previous.label}
+              <span className="case-study-nav__arrow" aria-hidden="true">←</span><span><small>CASE STUDY {String(projects.findIndex((project) => project.href === previous.href) + 1).padStart(2, "0")} / 04</small>{previous.label}</span>
             </Link>
           ) : null}
           {next ? (
             <Link
               href={next.href}
-              className="text-[14px] leading-none text-secondary transition-opacity duration-200 hover:opacity-60 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+              className="case-study-nav__link text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             >
-              {next.label} →
+              <span><small>CASE STUDY {String(projects.findIndex((project) => project.href === next.href) + 1).padStart(2, "0")} / 04</small>{next.label}</span><span className="case-study-nav__arrow" aria-hidden="true">→</span>
             </Link>
           ) : null}
+        </div>
         </div>
       </div>
     </nav>

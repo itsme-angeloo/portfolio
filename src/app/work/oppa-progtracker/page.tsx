@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { AmbientPath } from "@/components/AmbientPath";
+import { CaseStudyHeader, CaseStudyMedia, CaseStudySection as CaseSection } from "@/components/CaseStudyPresentation";
 import { MotionController } from "@/components/MotionController";
 import { ProjectCaseNavigation } from "@/components/ProjectCaseNavigation";
 import { SiteHeader } from "@/components/SiteHeader";
+import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "OPPA / Progress Tracker | Angelo Loreno",
@@ -89,63 +91,15 @@ export default function OppaProgressTrackerPage() {
       <AmbientPath />
       <SiteHeader />
       <main id="top" className="relative z-10">
-        <article>
-          <section className="px-6 pb-20 pt-40 sm:px-10 sm:pb-24 sm:pt-44 md:px-12 lg:px-16">
-            <div className="mx-auto max-w-[1320px]">
-              <div className="grid grid-cols-4 gap-x-6 gap-y-12 md:grid-cols-12">
-                <p
-                  className="col-span-4 text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-secondary md:col-span-3"
-                  data-reveal
-                >
-                  03 / Project Management Tool
-                </p>
+        <article className="case-study">
+          <CaseStudyHeader
+            project={projects[2]}
+            statement="A project tracker designed to preserve context — not just tasks."
+            summary="Built around activity history, pause/resume context, and a deterministic recommendation engine that helps surface what to work on next."
+            metadata={metadataItems}
+          />
 
-                <div className="col-span-4 md:col-span-7 md:col-start-5">
-                  <h1
-                    className="max-w-[11ch] text-pretty text-[clamp(3rem,8vw,7.8rem)] font-medium leading-[0.94] tracking-normal text-primary"
-                    data-reveal
-                  >
-                    OPPA / Progress Tracker
-                  </h1>
-                  <p
-                    className="mt-8 max-w-[16ch] text-pretty text-[clamp(1.6rem,3vw,3rem)] font-medium leading-[1.05] text-primary"
-                    data-reveal
-                  >
-                    A project tracker designed to preserve context — not just
-                    tasks.
-                  </p>
-                  <p
-                    className="mt-7 max-w-[40rem] text-[clamp(1rem,1.3vw,1.18rem)] leading-[1.6] text-secondary"
-                    data-reveal
-                  >
-                    Built around activity history, pause/resume context, and a
-                    deterministic recommendation engine that helps surface what
-                    to work on next.
-                  </p>
-                </div>
-
-                <dl
-                  className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 md:col-span-12 md:mt-10 md:grid-cols-4"
-                  data-reveal
-                >
-                  {metadataItems.map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-tertiary">
-                        {label}
-                      </dt>
-                      <dd className="mt-3 text-[14px] leading-snug text-primary">
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </section>
-
-          <section className="px-6 pb-24 sm:px-10 sm:pb-28 md:px-12 lg:px-16">
-            <div className="mx-auto max-w-[1320px]" data-reveal>
-              <div className="rounded-[12px] border border-border bg-surface-soft p-2">
+          <CaseStudyMedia label="FIG. 03.02 / TRACKER INTERFACE" sourceHref="/projects/oppa-progtracker/oppa-progrtracker.png">
                 <Image
                   src="/projects/oppa-progtracker/oppa-progrtracker.png"
                   alt="OPPA project progress dashboard interface"
@@ -156,9 +110,7 @@ export default function OppaProgressTrackerPage() {
                   sizes="(min-width: 1320px) 1320px, 100vw"
                   className="h-auto w-full rounded-[8px] border border-border object-contain"
                 />
-              </div>
-            </div>
-          </section>
+          </CaseStudyMedia>
 
           <CaseSection
             kicker="The Problem"
@@ -193,7 +145,7 @@ export default function OppaProgressTrackerPage() {
           </CaseSection>
 
           <CaseSection kicker="Core Loop" title="A workflow for continuity.">
-            <ol className="grid gap-px overflow-hidden rounded-[12px] border border-border bg-border md:grid-cols-7">
+            <ol className="case-study-sequence grid gap-px overflow-hidden rounded-[12px] border border-border bg-border md:grid-cols-7">
               {coreLoop.map((step, index) => (
                 <li
                   key={step}
@@ -398,41 +350,9 @@ export default function OppaProgressTrackerPage() {
   );
 }
 
-function CaseSection({
-  kicker,
-  title,
-  children,
-}: {
-  kicker: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="px-6 py-16 sm:px-10 sm:py-20 md:px-12 lg:px-16">
-      <div
-        className="reveal-rule mx-auto grid max-w-[1320px] grid-cols-4 gap-x-6 gap-y-10 border-t border-border pt-10 md:grid-cols-12 md:pt-12"
-        data-reveal
-      >
-        <p
-          className="col-span-4 text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-secondary md:col-span-3"
-          data-path-target
-        >
-          {kicker}
-        </p>
-        <div className="col-span-4 md:col-span-7 md:col-start-5">
-          <h2 className="max-w-[16ch] text-pretty text-[clamp(1.8rem,3.3vw,3.4rem)] font-medium leading-[1.04] text-primary">
-            {title}
-          </h2>
-          <div className="mt-10">{children}</div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function PathPanel({ title, steps }: { title: string; steps: string[] }) {
   return (
-    <div className="rounded-[12px] border border-border bg-surface-soft p-5">
+    <div className="case-study-path rounded-[12px] border border-border bg-surface-soft p-5">
       <h3 className="text-[13px] font-medium leading-none text-primary">
         {title}
       </h3>

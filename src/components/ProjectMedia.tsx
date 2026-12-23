@@ -74,7 +74,6 @@ export function ProjectMedia({
     <div
       className={`${aspectClassByVariant[variant]} project-media-frame relative flex items-center justify-center overflow-hidden`}
       data-media-frame
-      data-reveal-media
     >
       {shouldReveal ? (
         <div
@@ -87,7 +86,7 @@ export function ProjectMedia({
               alt={media.alt}
               fill
               quality={90}
-              sizes="(min-width: 1024px) 46vw, (min-width: 768px) 80vw, 100vw"
+              sizes="(min-width: 1280px) 760px, (min-width: 768px) 55vw, 100vw"
               className={`project-media-visual ${
                 fit === "contain" ? "object-contain" : "object-cover"
               }`}
@@ -110,7 +109,7 @@ export function ProjectMedia({
                 src={media.poster}
                 alt={media.alt ?? `${projectName} project preview`}
                 fill
-                sizes="(min-width: 1024px) 55vw, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 760px, (min-width: 768px) 55vw, 100vw"
                 className={
                   fit === "contain" ? "object-contain p-5" : "object-cover"
                 }
@@ -136,7 +135,6 @@ export function ProjectMedia({
               </video>
             )
           ) : null}
-          <span className="project-media-veil" />
         </div>
       ) : null}
 

@@ -3,6 +3,7 @@ import { AmbientPath } from "@/components/AmbientPath";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { MotionController } from "@/components/MotionController";
+import { ResumeDrawer } from "@/components/ResumeDrawer";
 import { SelectedCredentials } from "@/components/SelectedCredentials";
 import { SelectedWork } from "@/components/SelectedWork";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -22,6 +23,7 @@ export default function Home() {
         <SelectedCredentials />
       </main>
       <Footer />
+      <ResumeDrawer />
     </>
   );
 }

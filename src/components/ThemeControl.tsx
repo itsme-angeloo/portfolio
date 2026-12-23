@@ -9,13 +9,13 @@ const storageKey = "angelo-theme";
 
 function getStoredPreference(): ThemePreference {
   if (typeof window === "undefined") {
-    return "light";
+    return "dark";
   }
 
   const stored = window.localStorage.getItem(storageKey);
   return stored === "light" || stored === "dark" || stored === "system"
     ? stored
-    : "light";
+    : "dark";
 }
 
 function resolveTheme(preference: ThemePreference) {
@@ -96,7 +96,7 @@ export function ThemeControl() {
         aria-expanded={isOpen}
         aria-haspopup="menu"
         onClick={() => setIsOpen((current) => !current)}
-        className="inline-flex h-5 w-5 items-center justify-center text-secondary transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-secondary transition-colors duration-200 hover:border-border-strong hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus"
       >
         ◐
       </button>
@@ -105,7 +105,7 @@ export function ThemeControl() {
         <div
           role="menu"
           aria-label="Theme preference"
-          className="absolute right-0 top-7 z-30 min-w-28 border border-border bg-background p-1 text-secondary shadow-none"
+          className="absolute right-0 top-11 z-30 min-w-28 border border-border bg-background p-1 text-secondary shadow-none"
         >
           {themeOptions.map((option) => (
             <button

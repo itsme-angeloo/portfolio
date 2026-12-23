@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Image from "next/image";
 import { AmbientPath } from "@/components/AmbientPath";
+import { CaseStudyHeader, CaseStudyMedia, CaseStudySection as EvidenceSection } from "@/components/CaseStudyPresentation";
 import { MotionController } from "@/components/MotionController";
 import { ProjectCaseNavigation } from "@/components/ProjectCaseNavigation";
 import { SiteHeader } from "@/components/SiteHeader";
+import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "SK Nexus | Angelo Loreno",
@@ -90,64 +91,15 @@ export default function SkNexusPage() {
       <AmbientPath />
       <SiteHeader />
       <main id="top" className="relative z-10">
-        <article>
-          <section className="px-6 pb-20 pt-40 sm:px-10 sm:pb-24 sm:pt-44 md:px-12 lg:px-16">
-            <div className="mx-auto max-w-[1320px]">
-              <div className="grid grid-cols-4 gap-x-6 gap-y-12 md:grid-cols-12">
-                <p
-                  className="col-span-4 text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-secondary md:col-span-3"
-                  data-reveal
-                >
-                  04 / Community Platform
-                </p>
+        <article className="case-study">
+          <CaseStudyHeader
+            project={projects[3]}
+            statement="A public information and transparency platform for a barangay youth council."
+            summary="Built with Next.js and Supabase around two clearly separated audiences: public visitors who need open access to community information, and officers who manage that content through a private admin interface."
+            metadata={metadataItems}
+          />
 
-                <div className="col-span-4 md:col-span-7 md:col-start-5">
-                  <h1
-                    className="max-w-[8ch] text-pretty text-[clamp(3.6rem,9vw,8.8rem)] font-medium leading-[0.94] tracking-normal text-primary"
-                    data-reveal
-                  >
-                    SK Nexus
-                  </h1>
-                  <p
-                    className="mt-8 max-w-[18ch] text-pretty text-[clamp(1.6rem,3vw,3rem)] font-medium leading-[1.05] text-primary"
-                    data-reveal
-                  >
-                    A public information and transparency platform for a
-                    barangay youth council.
-                  </p>
-                  <p
-                    className="mt-7 max-w-[43rem] text-[clamp(1rem,1.3vw,1.18rem)] leading-[1.6] text-secondary"
-                    data-reveal
-                  >
-                    Built with Next.js and Supabase around two clearly separated
-                    audiences: public visitors who need open access to community
-                    information, and officers who manage that content through a
-                    private admin interface.
-                  </p>
-                </div>
-
-                <dl
-                  className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 md:col-span-12 md:mt-10 md:grid-cols-4"
-                  data-reveal
-                >
-                  {metadataItems.map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-tertiary">
-                        {label}
-                      </dt>
-                      <dd className="mt-3 text-[14px] leading-snug text-primary">
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </section>
-
-          <section className="px-6 pb-24 sm:px-10 sm:pb-28 md:px-12 lg:px-16">
-            <div className="mx-auto max-w-[1320px]" data-reveal>
-              <div className="rounded-[12px] border border-border bg-surface-soft p-2">
+          <CaseStudyMedia label="FIG. 04.02 / COMMUNITY INTERFACE" sourceHref="/projects/sk-nexus/sk-nexus-homepage.png">
                 <Image
                   src="/projects/sk-nexus/sk-nexus-homepage.png"
                   alt="SK Nexus community platform homepage and transparency dashboard"
@@ -158,9 +110,7 @@ export default function SkNexusPage() {
                   sizes="(min-width: 1320px) 1320px, 100vw"
                   className="h-auto w-full rounded-[8px] border border-border object-contain"
                 />
-              </div>
-            </div>
-          </section>
+          </CaseStudyMedia>
 
           <EvidenceSection
             kicker="Product Model"
@@ -493,38 +443,6 @@ export default function SkNexusPage() {
   );
 }
 
-function EvidenceSection({
-  kicker,
-  title,
-  children,
-}: {
-  kicker: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="px-6 py-16 sm:px-10 sm:py-20 md:px-12 lg:px-16">
-      <div
-        className="reveal-rule mx-auto grid max-w-[1320px] grid-cols-4 gap-x-6 gap-y-10 border-t border-border pt-10 md:grid-cols-12 md:pt-12"
-        data-reveal
-      >
-        <p
-          className="col-span-4 text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-secondary md:col-span-3"
-          data-path-target
-        >
-          {kicker}
-        </p>
-        <div className="col-span-4 md:col-span-8 md:col-start-5">
-          <h2 className="max-w-[18ch] text-pretty text-[clamp(1.8rem,3.3vw,3.4rem)] font-medium leading-[1.04] text-primary">
-            {title}
-          </h2>
-          <div className="mt-10">{children}</div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function AudiencePanel({
   label,
   summary,
@@ -556,7 +474,7 @@ function AudiencePanel({
 
 function FlowPanel({ steps }: { steps: string[] }) {
   return (
-    <ol className="grid gap-3 rounded-[12px] border border-border bg-surface-soft p-5 md:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
+    <ol className="case-study-flow grid gap-3 rounded-[12px] border border-border bg-surface-soft p-5 md:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
       {steps.map((step, index) => (
         <li key={step} className="grid grid-cols-[auto_1fr] items-center gap-3 md:block">
           <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-[11px] text-tertiary">
@@ -596,7 +514,7 @@ function AccessPath({
   apis: string[];
 }) {
   return (
-    <div className="rounded-[12px] border border-border bg-surface-soft p-5">
+    <div className="case-study-path rounded-[12px] border border-border bg-surface-soft p-5">
       <h3 className="text-[13px] font-medium leading-none text-primary">
         {label}
       </h3>
